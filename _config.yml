@@ -1,0 +1,17 @@
+title: RillFX
+description: Documentation for RillFX, a water plugin for Unreal Engine
+version: "1.0.0"
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+titles_from_headings:
+  strip_title: false
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

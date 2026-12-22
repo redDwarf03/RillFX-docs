@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>RillFX</title>
+  <defs>
+    <clipPath id="tile">
+      <rect width="1024" height="1024" rx="160"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="#0B1B2F"/>
+    <g transform="translate(0 -64)">
+      <ellipse cx="637" cy="830" rx="280" ry="84" fill="#00A3AF"/>
+      <path fill="#00A3AF" d="M-20 262H200C330 262 400 280 450 300C560 340 650 430 676 600L690 820H584L560 600C548 450 500 376 444 364H-20Z"/>
+      <path fill="none" stroke="#8BE4E4" stroke-width="24" stroke-linecap="round" d="M40 300H190C300 300 370 314 420 334"/>
+      <path fill="none" stroke="#8BE4E4" stroke-width="24" stroke-linecap="round" d="M494 386C550 416 580 482 590 610L602 806"/>
+      <path fill="#DCA25E" d="M-20 360H418Q440 360 440 382V470L320 530L262 850H-20Z"/>
+      <ellipse cx="637" cy="820" rx="182" ry="42" fill="none" stroke="#8BE4E4" stroke-width="18"/>
+      <path fill="#FFFFFF" d="M548 828Q540 790 566 770Q574 800 600 806Q612 760 637 744Q662 760 674 806Q700 800 708 770Q734 790 726 828Q637 852 548 828Z"/>
+      <circle cx="530" cy="742" r="14" fill="#FFFFFF"/>
+      <circle cx="744" cy="742" r="14" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>
