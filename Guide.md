@@ -206,7 +206,7 @@ Use **Use Tap Preset** for a steady round jet and **Use Drip Preset** for single
 
 ## Stones, feet and floating objects
 
-- **A stone in a channel:** add an entry to **Obstacles** and choose its actor in **Follow**, or call **Track Obstacle**. With a **Half Height Cm** of 0, it blocks the whole depth. With more, water can pass over it.
+- **A stone in a channel:** add an entry to **Obstacles** and choose its actor in **Follow**, or call **Track Obstacle**. With a **Half Height Cm** of 0, it blocks the whole depth. With more, water can pass over it. A stone that stands out of a current gets foam behind it.
 - **A foot or a prop:** add a **RillFX Water Probe**. **On Water Impact** gives the position, the speed and the energy of each splash. A splash throws up a thin clear crown, whiter at its rim when the impact is hard. Set **Max Splashes** to 0 to draw your own.
 - **A floating object:** turn on physics and the probe's **Apply Forces**. Use several probes for a long object.
 - **A ripple:** call **Ripple**. It adds no water.
@@ -237,6 +237,8 @@ The buoyancy is that of a sphere. It is an approximation, not a hull. The ball i
 **Capture Flow Maps** returns the current, depth, foam and wetness of a channel as textures. **Export Flow Maps** writes them as PNG files under `Saved/RillFXMaps`, with a file that holds their scale. Import them as linear data, without sRGB and without block compression, and clamp them to the edge. The maps are a picture of one moment: do not capture them every frame.
 
 ## Choose the look
+
+The water takes its colour from its depth and mirrors what stands around it. Give it a sky and surroundings to reflect.
 
 On each actor, **Rendering → Appearance** offers **Limestone Spring**, **Forest Brook** and **After Rain**. For your own colours, call **Set Water Appearance**, then **Get Water Style**, edit it and pass it to **Set Water Style**. None of this changes the flow.
 
@@ -284,7 +286,7 @@ Every basin, channel and spout has a **Sound** component that makes its sound fr
 
 | Setting | Effect |
 | --- | --- |
-| **Loudness** | Volume of this water |
+| **Loudness** | Volume of this water, 1 by default. The showcase map uses 0.5, since its many falls stand close together. |
 | **Full Detail Range Cm** | Distance beyond which the sound gets simpler and cheaper |
 | **Auto Activate** | Turn it off for silent water |
 | **Attenuation**, **Sound Class** | The engine's own settings, to fit your mix |
@@ -368,7 +370,8 @@ Background water that never changes needs no simulation. A bake saves it as a st
 **Limits**
 
 - Baked water reacts to nothing, feeds nothing and makes no sound. Nothing floats on it: remove floating objects, or turn off their physics.
-- It has no sunlight on the bed and no single drops, so a dripping tap cannot be baked.
+- It has no single drops, so a dripping tap cannot be baked.
+- Its sunlight on the bed keeps the sun's direction. Bake again if you turn the sun or raise the actor.
 - It uses the plugin's materials. Keep the plugin's content, or duplicate them.
 - It does not follow the graphics quality. Bake at the quality you want.
 

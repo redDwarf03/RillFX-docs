@@ -50,9 +50,9 @@ The showcase test plays the included map for 56 seconds and watches every featur
 
 | Engine, package in a Blueprint-only project | Spilled over the banks | Drops from the banks | Into the flume |
 | --- | ---: | ---: | ---: |
-| UE 5.7.4 | 307.6 L | 234 | 380.7 L |
-| UE 5.8.4 | 307.3 L | 235 | 381.4 L |
-| UE 5.9.0 | 307.5 L | 237 | 381.1 L |
+| UE 5.7.4 | 307.2 L | 235 | 384.5 L |
+| UE 5.8.4 | 307.2 L | 235 | 384.2 L |
+| UE 5.9.0 | 307.6 L | 234 | 384.3 L |
 
 The runs differ slightly because each one advances by its own frames.
 
@@ -127,10 +127,10 @@ Three basins, four channels and seven falls at full detail. Median times:
 
 | Measure | Time |
 | --- | ---: |
-| Whole frame | 8.49 ms |
-| GPU frame | 3.47 ms |
-| GPU frame with the water hidden | 2.88 ms |
-| Water on the game thread | 6.93 ms |
+| Whole frame | 9.44 ms |
+| GPU frame | 3.84 ms |
+| GPU frame with the water hidden | 3.02 ms |
+| Water on the game thread | 7.69 ms |
 
 The frame waits for the game thread, where the falls take most of the water's time.
 
@@ -145,7 +145,7 @@ Two basins, three channels and four falls. The second GPU figure is taken in fro
 | High | 4.81 ms | 0.51 ms | 0.88 ms |
 | Epic | 4.88 ms | 0.52 ms | 0.94 ms |
 
-Both tables were measured before sunlight on the bed was added. From Medium up, it adds about 0.2 ms on the game thread and 0.04 to 0.11 ms on the GPU in the second scene.
+The second table was measured before sunlight on the bed and the clearer water were added. From Medium up, the sunlight adds about 0.2 ms on the game thread. At Epic, the water now takes 0.73 ms on the GPU in the wide view and 1.30 ms near a fall.
 
 ### What drives the cost
 
