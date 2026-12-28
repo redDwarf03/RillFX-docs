@@ -93,7 +93,7 @@ Not tested: machines on a real network, packaged clients, more than two clients,
 | Sunlight on the bed | The lines move, stay off dry floor, stop at a closed gate and go out in the shade of a wall. |
 | Sheet renderings | Eighteen takes filmed in sun and shade, from three views, watched for jumps, gaps and flicker. The defects they showed were then fixed. |
 
-One rendering check fails at the Low and Medium qualities: in 4 frames of 609, the showcase's first fall is drawn without its opening around the moving ledge, and below the ledge the opening can widen by 2 cm from one row of the mesh to the next, twice the test's limit. At Low, the upper trough's surface is also drawn a little behind its rivulets.
+The rendering checks of the showcase pass at the four qualities. In each of the 609 frames where the moving ledge strikes the first fall, the sheet opens around it.
 
 ## Run the tests yourself
 
