@@ -83,6 +83,8 @@ Several spouts can leave one body. Their **Weight** values share the flow: 3 and
 
 Each terrace gets a channel and each steep step a fall. Only the first channel has an outside supply. To change the path, undo, move the points and build again. Any actor with one open spline works too.
 
+**A fall or a chute?** A sheet in free fall leaves the rock and whitens as it breaks up on the way down. A channel down the slope stays on its bed: clear at its top, then white, the more so the steeper it is. It is mostly white at 45° and stays clear under about 20°. For a chute, raise **Slope Degrees** on the guide above the slope before building, and keep the channel's **Sill Height Cm** at 0. **Aeration** sets how white it gets, and 0 keeps it clear.
+
 **Limits:** leave at least 12 cm of floor on each side of a fall. One build covers at most 1 km and 31 falls.
 
 ## Shape a channel
@@ -95,7 +97,7 @@ Place the points of the **Bed** spline on the floor, in the direction of flow. T
 | **Bank Ramp Cm** | Width of the slope inside each bank. 0 makes a vertical wall. |
 | **Bank Margin Cm** | Dry ground beside the stream that the water may cover |
 | **Outlet Width Cm**, **Outlet Offset Cm** | The opening at the end, measured between the stones. 0 keeps the full width. |
-| **Sill Height Cm** | Height of the crest at the end |
+| **Sill Height Cm** | Height of the crest at the end. Leave it at 0 where fast water should run off freely. |
 | **Length Cells**, **Width Cells** | Size of the grid. More cells show more detail and cost more. |
 
 ![Details of the Brook channel filtered on Bank: Sections with six elements, Bank Ramp Cm, Bank Margin Cm, the spill and drying settings](Images/Editor/ChannelBanks.png)
@@ -107,6 +109,19 @@ To size a sill, call **Design Sill** with the opening's width, the water depth a
 **Scan Bed** reads the height of static scenery under the channel. Clear or repeat the scan after you move that scenery. A bridge above the channel can hide the floor: lower **Trace Height Cm** in that case.
 
 To create a channel during play, call **Spawn RillFX Channel** with its bed points.
+
+### Carry water uphill
+
+For a brook under a spell, draw the **Bed** spline from the foot to the top and turn on **Flow Uphill**. The water climbs as deep and as fast as it would run down the same slope. This breaks gravity on purpose, and it is off by default: without it, water stands at the foot of a climb.
+
+![A brook among stones that climbs a grassy bank, over a step and round two bends](Images/Uphill.jpg)
+
+*Water that enters at the lower left and climbs 1.3 m.*
+
+- Steps drawn in the spline are climbed too. A ledge that only **Scan Bed** found holds the water back.
+- At the top, link a spout to take the water. Without one it fades out over the last 40 cm, so hide that end among stones.
+- A physics body with a **RillFX Water Probe** and **Apply Forces** is carried to the top.
+- Call **Reset Flow** after changing the option during play.
 
 ## Gates and outlets
 
@@ -244,11 +259,22 @@ On each actor, **Rendering → Appearance** offers **Limestone Spring**, **Fores
 
 | Material | Use |
 | --- | --- |
-| `M_RillWater` | The default, with sharp reflections |
-| `M_RillWaterSoft` | A shallow bed where sharp shadow patches show |
+| `M_RillWater` | The default, with sharp reflections, under trees too |
+| `M_RillWaterSoft` | Softer light, without direct reflections. It hardly tints a shallow bed |
 | `M_RillShallow` | Thin water that blends into stones and gentle banks |
 
 Call **Refresh Water Material** after you change a material in Blueprint.
+
+### Give the water a strong colour
+
+Set **Appearance** to **Custom**, then open **Custom Style**.
+
+| Setting | Effect |
+| --- | --- |
+| **Filter Strength**, 1 by default | How strongly the water tints its bed. At 10, a pale bed is clearly tinted through 10 cm |
+| **Cloudiness**, 1 by default | How much the water hides its bed. At 0 it is clear |
+
+For a clear, strong colour, set **Cloudiness** to 0 and raise **Filter Strength**. Only `M_RillWater` tints a bed, and a dark bed stays dark.
 
 ### Mist
 
@@ -269,7 +295,7 @@ A strong, fast fall throws mist in Play. A tap or a low outlet makes none.
 
 ### Sunlight on the bed
 
-In sunlight, shallow water draws moving lines of light on the floor under it. You need a directional light above the horizon and nothing else. The lines fade in deep or foamy water.
+In sunlight, shallow water draws moving lines of light on the floor under it. You need a directional light above the horizon and nothing else. The lines fade in deep or foamy water, and go out in the shade of a wall, a roof or a hill.
 
 ![Bright, winding lines of light on the floor of a stone trough, seen through shallow water](Images/Showcase/15-Sunlight.jpg)
 
@@ -278,7 +304,7 @@ In sunlight, shallow water draws moving lines of light on the floor under it. Yo
 - **Caustics Amount** sets their strength. 0 draws none.
 - **Caustics Range Cm** sets how far from the view they are drawn.
 - They are decals. Turn off **Receives Decals** on a mesh that should not show them.
-- They stay visible in shade, dimmed with the rest of the floor. Lower their strength in a scene without sun.
+- What shades them needs collision, and its **Cast Shadow** on. Leaves often have no collision: place a **Trigger Volume** around them and add the tag `RillShade` to it.
 
 ### Sound
 
@@ -371,7 +397,7 @@ Background water that never changes needs no simulation. A bake saves it as a st
 
 - Baked water reacts to nothing, feeds nothing and makes no sound. Nothing floats on it: remove floating objects, or turn off their physics.
 - It has no single drops, so a dripping tap cannot be baked.
-- Its sunlight on the bed keeps the sun's direction. Bake again if you turn the sun or raise the actor.
+- Its sunlight on the bed keeps the sun's direction and the shade. Bake again if you turn the sun, move what shades the water or raise the actor.
 - It uses the plugin's materials. Keep the plugin's content, or duplicate them.
 - It does not follow the graphics quality. Bake at the quality you want.
 
@@ -387,6 +413,8 @@ RillFX does not connect to Epic Water by itself.
 ## Cost
 
 Read **Last Update Ms** on each actor for its time on the game thread. On a channel, **Simulation Debt Seconds** must stay near zero: if it grows, the channel has too many cells for this machine.
+
+The water of a frame is drawn once every water actor has ticked. A Blueprint reads what that works out, such as **Last Update Ms**, **Caustics Strength** or **Mist Puffs**, a frame later, unless its **Tick Group** is **Post Update Work**. Volumes, flows and contacts are ready as soon as the water has ticked.
 
 To lower the cost, in this order:
 

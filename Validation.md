@@ -37,6 +37,7 @@ These tests run the water model alone, against published solutions and formulas.
 | Calm flow over a bump | Depth within 0.06 % on average and 0.5 % at most |
 | Flow under a gate | Within 0.01 % of the orifice formula |
 | Hydraulic jump | Depth after the jump within 1.3 % of theory |
+| Fast water at an open end | The last cell keeps the depth and speed of those before it within 0.1 % |
 | Overflow of a bank | Water stands 2.7 % higher over the crest than theory gives |
 | Outlet against the ISO 4374 weir standard | From 2.6 % above to 2.9 % below the standard, for heads of 6.8 to 11.9 cm |
 | Water turning in a round bowl | Turns too little: its centre circles at 0.31 m in place of 0.5 m after three turns, on a grid of 100 × 100 |
@@ -80,12 +81,14 @@ Not tested: machines on a real network, packaged clients, more than two clients,
 
 | Test | What it checks |
 | --- | --- |
+| Steep channels | On a slope of 45° the water is drawn and sampled along the bed, a gate stands on it, and a pool on the same slope lies level. |
+| Water carried uphill | On a slope of 17° the water climbs as deep and as fast as it runs down, and all of it comes out at the top. A ball that floats and one that rolls on the bed are carried up. |
 | Side intake | The branch receives exactly what the stream gives: 12 L after five seconds of opening, closing and reopening. |
 | Save and restore | A damaged, cut or mismatched save is refused, and the water stays as it was. |
 | Sound | Each body sounds from the place of its water, and falls silent once the water stops. |
 | Editor menu | The presets are placed, and can be undone. |
 | Bake | Baked meshes match the water at that moment, and a bake can be undone. |
-| Sunlight on the bed | The lines move, stay off dry floor and stop at a closed gate. |
+| Sunlight on the bed | The lines move, stay off dry floor, stop at a closed gate and go out in the shade of a wall. |
 | Sheet renderings | Eighteen takes filmed in sun and shade, from three views, watched for jumps, gaps and flicker. The defects they showed were then fixed. |
 
 One rendering check fails at the Low and Medium qualities: in 3 frames of 593, the showcase's first fall is drawn without its opening around the moving ledge. At Low, the upper trough's surface is also drawn a little behind its rivulets.
@@ -127,12 +130,12 @@ Three basins, four channels and seven falls at full detail. Median times:
 
 | Measure | Time |
 | --- | ---: |
-| Whole frame | 9.44 ms |
-| GPU frame | 3.84 ms |
-| GPU frame with the water hidden | 3.02 ms |
-| Water on the game thread | 7.69 ms |
+| Whole frame | 7.87 ms |
+| GPU frame | 3.91 ms |
+| GPU frame with the water hidden | 3.06 ms |
+| Water on the game thread | 5.99 ms |
 
-The frame waits for the game thread, where the falls take most of the water's time.
+The frame waits for the game thread, where the falls and the channels take most of the water's time.
 
 ### Each graphics quality
 
@@ -145,7 +148,7 @@ Two basins, three channels and four falls. The second GPU figure is taken in fro
 | High | 4.81 ms | 0.51 ms | 0.88 ms |
 | Epic | 4.88 ms | 0.52 ms | 0.94 ms |
 
-The second table was measured before sunlight on the bed and the clearer water were added. From Medium up, the sunlight adds about 0.2 ms on the game thread. At Epic, the water now takes 0.73 ms on the GPU in the wide view and 1.30 ms near a fall.
+The second table was measured before sunlight on the bed and the clearer water were added. From Medium up, the sunlight adds about 0.2 ms on the game thread, 0.05 ms of which goes into looking for its shade. At Epic, the water now takes 0.73 ms on the GPU in the wide view and 1.30 ms near a fall.
 
 ### What drives the cost
 
@@ -162,7 +165,7 @@ Baked water takes no game-thread time. The GPU still draws it.
 2. Type `stat unit` in the console. Note **Game** and **GPU**.
 3. Hide the water actors, for example with a test key that calls **Set Actor Hidden In Game**, and note them again. The difference is the cost of drawing the water. The simulation still runs.
 4. Read **Last Update Ms** on each water actor to find the most expensive one, and **Simulation Debt Seconds** on each channel. It must stay near zero.
-5. For more detail, record a CPU trace in Unreal Insights and look for `RillFX_Channel`, `RillFX_Basin` and `RillFX_Spout`.
+5. For more detail, record a CPU trace in Unreal Insights and look for `RillFX_Channel`, `RillFX_Basin` and `RillFX_Spout`, which move the water, and for `RillFX_Draw`, which draws it, with a `RillFX_Fill` and a `RillFX_Upload` for each actor.
 
 Repeat the measurement three times and keep the median: times on the reference machine changed by up to a quarter from one session to another. The [Guide](Guide.md#cost) lists what to change first.
 

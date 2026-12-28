@@ -30,7 +30,9 @@ Stones and gates change the space left to the water. The current divides around 
 - **Gates.** A sliding gate closes part of the width. An undershot gate lets the water out from below, as an orifice does, and slows down when the water downstream rises over the jet.
 - **Hydraulic jumps.** Where fast, shallow water meets slow, deep water, the simulation raises the level by itself. RillFX finds the place and draws a roller there ([Hager and colleagues](https://doi.org/10.1080/00221689009499048), [Chanson](https://doi.org/10.1016/j.euromechflu.2008.06.004)).
 - **Drowned outlets.** When the water below rises over a crest, the flow drops, then stops ([Zachoval and colleagues](https://doi.org/10.2478/johh-2019-0022)).
+- **Open ends.** Slow water leaves as over a crest. Water faster than its own waves runs off at its own depth and speed.
 - **Banks.** Water above a bank's crest leaves as over a weir, and is counted.
+- **Flow Uphill.** This option breaks gravity on purpose. The water is solved on a bed whose climbs are turned into falls, then drawn on the real one. It keeps the depth, speed and volume of an ordinary stream.
 
 ![The hydraulic jump in the flume, downstream of the undershot gate](Images/Showcase/08-Jump.jpg)
 
@@ -63,13 +65,15 @@ The probe treats an object as a sphere: [buoyancy](https://openstax.org/books/co
 
 ## Foam, spray and mist
 
-Studies of [air entrained by falling jets](https://www.mdpi.com/2073-4441/12/6/1773), [the water inside falling sheets](https://www.mdpi.com/2073-4441/13/11/1593) and [rough jets that strike a pool](https://arxiv.org/abs/2411.05426) guided the look: a clear core that whitens as it falls, and more air where it lands harder. RillFX does not compute the amount of air. The strength of the foam, spray and mist is an artistic choice, which you can adjust.
+Studies of [air entrained by falling jets](https://www.mdpi.com/2073-4441/12/6/1773), [the water inside falling sheets](https://www.mdpi.com/2073-4441/13/11/1593) and [rough jets that strike a pool](https://arxiv.org/abs/2411.05426) guided the look: a clear core that whitens as it falls, and more air where it lands harder. On a steep chute, water starts clear and whitens where the turbulence of the bed reaches its surface, with more air on a steeper slope ([Chanson](https://staff.civil.uq.edu.au/h.chanson/self_aer.html)). RillFX follows that pattern.
+
+RillFX does not compute the amount of air. The strength of the foam, spray and mist is an artistic choice, which you can adjust.
 
 The surface moves with the flow by the method shown for [the water of Portal 2](https://www.gamedevs.org/uploads/water-flow-in-portal2.pdf).
 
 ## Light on the bed
 
-Ripples bend sunlight and focus it into bright lines on the floor. RillFX draws those lines from the depth, the foam, the current and the direction of the sun. The ripples that focus the light are finer than the simulation's cells, so their pattern is invented. The result is made to look right, not to measure light.
+Ripples bend sunlight and focus it into bright lines on the floor. RillFX draws those lines from the depth, the foam, the current and the direction of the sun, and puts them out where a ray from the water toward the sun is stopped. The ripples that focus the light are finer than the simulation's cells, so their pattern is invented. The result is made to look right, not to measure light.
 
 ## Sound
 
