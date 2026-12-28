@@ -4,7 +4,7 @@ RillFX is an Unreal Engine plugin for short streams, terraced channels, basin ou
 
 It adds three placeable water actors, editable materials, editor presets, Blueprint examples and a showcase map. You can set everything up in the editor and in Blueprint.
 
-[Guide](Guide.md) · [Side intake](SideIntake.md) · [Save and rendering](SaveAndRendering.md) · [Tests and compatibility](Validation.md) · [Model and literature](Research.md)
+[Guide](Guide.md) · [Side intake](SideIntake.md) · [Save and rendering](SaveAndRendering.md) · [Tests and compatibility](Validation.md) · [Model and literature](Research.md) · [Support](Support.md)
 
 ![The showcase circuit from above: the spring basin, the round tap, the stepped troughs and their falls](Images/Showcase/12-Circuit.jpg)
 
