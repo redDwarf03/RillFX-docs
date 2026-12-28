@@ -24,6 +24,7 @@ It also covers:
 
 - sheets that split around stones, cling to a wall at low flow and break into rivulets;
 - banks that spill, drip and dry;
+- steep chutes that whiten, and channels that carry their water uphill on purpose;
 - mist, sunlight on the bed and sound, made from what the water does;
 - saving and restoring a running circuit;
 - baking background water into static meshes.
@@ -54,7 +55,7 @@ The package holds the source and the editor binaries, so it also works in a Blue
 2. Open **RillShowcase** in **RillFX Content → Examples**.
 3. Press **Play**. Fly with W, A, S, D, E and Q and look with the mouse.
 
-The map runs the plugin's features in one circuit: a spring with a floating ball, terraced troughs, moving gates, a ledge in a fall, a brook, a side intake, a tap, mist, sunlight on the bed, sound, and a save and restore of the running water. Baking is an editor command, which the map does not show. A caption names each one. The [Guide](Guide.md#open-the-showcase-map) follows the circuit.
+The map runs the plugin's features in one circuit: a spring with a floating ball, terraced troughs, moving gates, a ledge in a fall, a brook, a side intake, a tap, mist, sunlight on the bed, sound, and a save and restore of the running water. The map shows neither baking, which is an editor command, nor **Flow Uphill**. A caption names each one. The [Guide](Guide.md#open-the-showcase-map) follows the circuit.
 
 ![Captions beside the middle trough's fall, the side intake and the flume](Images/Showcase/13-Captions.jpg)
 
@@ -76,6 +77,7 @@ From there, the [Guide](Guide.md) shows how to connect bodies, build a cascade f
 | --- | --- |
 | Connect two bodies with a fall | [Connect two bodies](Guide.md#connect-two-bodies) |
 | Open and close water during play | [Gates and outlets](Guide.md#gates-and-outlets) |
+| Carry water uphill | [Flow Uphill](Guide.md#carry-water-uphill) |
 | Feed a second channel from a stream | [Side intake](SideIntake.md) |
 | Save the water with the game | [Save and rendering](SaveAndRendering.md) |
 | Share the water between players | [Play in multiplayer](Guide.md#play-in-multiplayer) |
@@ -104,9 +106,9 @@ From there, the [Guide](Guide.md) shows how to connect bodies, build a cascade f
 The first public release.
 
 - **Water:** basins, channels and spouts, the path guide, the water probe, and the presets in **Window → RillFX**.
-- **Control:** outlet valves, sliding and undershot gates, bank overflow, **Divert Water** and **Design Sill**.
+- **Control:** outlet valves, sliding and undershot gates, bank overflow, **Divert Water**, **Design Sill** and **Flow Uphill**.
 - **Falls:** three sheet renderings, round jets, drips, rivulets, clinging sheets and up to four rounded obstacles.
-- **Effects:** splashes, mist and sunlight on the bed, which follow the player's graphics quality, and sound, which gets simpler with distance.
+- **Effects:** splashes, foam on steep chutes, mist and sunlight on the bed, which follow the player's graphics quality, and sound, which gets simpler with distance.
 - **Game features:** save and restore, multiplayer, and baking to static meshes.
 - **Examples:** the **RillShowcase** map, **BP_RillSideIntake**, **BP_RillGateCycle** and **BP_RillWaterCheckpoint**.
 - **Platform:** Windows x64, Unreal Engine 5.7, 5.8 and 5.9.

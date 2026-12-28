@@ -22,7 +22,7 @@ On each engine, the package was built with the editor and game targets, then loa
 | Does the flow depend on the graphics quality? | No. In a test circuit, volumes, landings and drops are identical at the four levels. |
 | Does a saved circuit come back the same? | Yes. A capture taken right after a restore is identical to the saved one, gates in motion included. |
 | Do the plugin's features work on each engine? | Yes. The showcase test passes on 5.7, 5.8 and 5.9. |
-| Do clients follow the server? | Yes. The whole showcase circuit stayed within 5 L of the server's, out of about 4,300 L. |
+| Do clients follow the server? | Yes. The whole showcase circuit stayed within 5 L of the server's, out of about 4,300 L, and within 8 L while a client waited for lost packets. |
 | Does a sheet cut through a stone? | No, at every jet detail, in the stone test on 5.7, 5.8 and 5.9. |
 | Does baked water look like running water? | In eight views, a baked picture is closer to the running water than that water is to itself half a second later. |
 
@@ -73,6 +73,8 @@ The multiplayer test plays the showcase on a server with two clients at 20 and 1
 
 An earlier series reached 13.8 L in the brook and the pond.
 
+The test now also loses, on purpose, the packets that carry two pours of water, for 0.1 or 0.3 s. In six sessions on the three engines, with a listen and a dedicated server, that water landed whole on each client within 0.7 s. Until then the whole circuit was at most 7.2 L off.
+
 For each client, the water took about 2.5 kB/s between snapshots. A snapshot of the showcase is 150 to 195 kB, sent in about 3 seconds at the default limit when a client joins. It takes about 4 ms of game thread on the server and 4 to 11 ms on the client.
 
 Not tested: machines on a real network, packaged clients, more than two clients, replays and streamed levels. With the engine's experimental Iris replication, only two of four sessions passed.
@@ -91,7 +93,7 @@ Not tested: machines on a real network, packaged clients, more than two clients,
 | Sunlight on the bed | The lines move, stay off dry floor, stop at a closed gate and go out in the shade of a wall. |
 | Sheet renderings | Eighteen takes filmed in sun and shade, from three views, watched for jumps, gaps and flicker. The defects they showed were then fixed. |
 
-One rendering check fails at the Low and Medium qualities: in 3 frames of 593, the showcase's first fall is drawn without its opening around the moving ledge. At Low, the upper trough's surface is also drawn a little behind its rivulets.
+One rendering check fails at the Low and Medium qualities: in 4 frames of 609, the showcase's first fall is drawn without its opening around the moving ledge, and below the ledge the opening can widen by 2 cm from one row of the mesh to the next, twice the test's limit. At Low, the upper trough's surface is also drawn a little behind its rivulets.
 
 ## Run the tests yourself
 
