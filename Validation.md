@@ -176,4 +176,4 @@ Repeat the measurement three times and keep the median: times on the reference m
 - The times come from one machine and two scenes. Your lighting, resolution and number of translucent surfaces change them.
 - The multiplayer test runs every machine in one editor, on one computer.
 - The pictures were judged by eye and by pixel comparison, not against filmed water.
-- No frame rate is promised, and no comparison with another product was made.
+- No frame rate is promised. No other product was installed, timed or filmed beside RillFX.

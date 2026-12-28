@@ -31,6 +31,20 @@ It also covers:
 
 RillFX is made for metre-scale water: garden streams, stone runnels, fountains and small weirs. It is not an ocean, lake or flood tool. [Model and literature](Research.md#limits) lists what it leaves out.
 
+## What sets it apart
+
+RillFX is made for water that the player works, such as a gate puzzle, a mill race or a garden to irrigate.
+
+- **One circuit, counted in litres.** What leaves a pool is in flight, then lands in the next one. Over ten seconds, a circuit of about 2,450 L [balances within 0.0000003 L](Validation.md).
+- **[Gates](Guide.md#gates-and-outlets) that hold the water back.** Close one in play: the pool rises, spills over its banks, and the fall below runs dry.
+- **[The same water for every player](Guide.md#play-in-multiplayer).** In the showcase, each client stayed within 5 L of the server's 4,300 L, and within 8 L while packets were lost. A player who joins gets the running water.
+- **[Saves](SaveAndRendering.md#save-and-restore-a-circuit) that keep the water in flight.** A restored fall goes on where it was.
+- **The same litres at every [graphics quality](Guide.md#follow-the-players-graphics-settings).** A low setting draws less, and moves as much water.
+
+How does that compare? The public pages of six other water tools for Unreal were read on 28 December 2026. Four of them say that they do not keep the simulated water, or its volumes, in step between players. Two describe their rivers as separate bodies or independent simulations. No tool was installed or timed.
+
+For an ocean, a large lake, underwater views or a boat, choose another tool.
+
 ## Supported versions
 
 Unreal Engine 5.7, 5.8 and 5.9, on Windows x64 only. The modules are not built for Linux, macOS, consoles or mobile, and the water actors are missing there.

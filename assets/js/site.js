@@ -138,9 +138,10 @@
     let first = 0;
     function page(step) {
       const count = getComputedStyle($('#gallery')).gridTemplateColumns.split(' ').length;
-      first = (first - first % count + step * count + photos.length) % photos.length;
+      const pages = Math.ceil(photos.length / count);
+      first = (Math.floor(first / count) + step + pages) % pages * count;
       photos.forEach((f,i) => f.hidden = i < first || i >= first + count);
-      $('output').textContent = (first / count + 1) + ' / ' + photos.length / count;
+      $('output').textContent = (first / count + 1) + ' / ' + pages;
     }
     controls.hidden = false;
     $('.controls button').onclick = () => page(-1);

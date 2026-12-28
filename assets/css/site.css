@@ -190,7 +190,7 @@ figure img { width: 100%; border-radius: inherit }
 figure svg { width: 36px; height: 36px; bottom: 12px; right: 12px; opacity: 0 }
 figure a:is(:hover,:focus-visible) svg { opacity: 1 }
 figure a:hover::after { border-color: var(--aqua) }
-figcaption, .explore a, .start ol, .start > p { color: var(--muted); font-size: .96rem; line-height: 1.55 }
+figcaption, .explore div a, .explore > p, .start ol, .start > p { color: var(--muted); font-size: .96rem; line-height: 1.55 }
 figcaption strong, .explore strong, .start strong { display: block; font-size: 1.13rem; margin: 14px 0 3px; letter-spacing: -.018em }
 .start, .explore { border-top: 1px solid var(--line); padding-top: 40px; margin-top: 54px }
 .start ol { counter-reset: step; list-style: none; padding: 0; margin: 28px 0; color: var(--text) }
@@ -200,10 +200,11 @@ figcaption strong, .explore strong, .start strong { display: block; font-size: 1
 .start li a { display: block; margin-top: auto; padding-top: 10px; width: fit-content }
 .start p { max-width: 80ch }
 .explore > div { margin-top: 24px; grid-template-columns: 1fr 1fr; gap: 14px }
-.explore a { position: relative; text-decoration: none; padding: 18px 48px 18px 20px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel) }
+.explore div a { position: relative; text-decoration: none; padding: 18px 48px 18px 20px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel) }
 .explore strong { margin-top: 0 }
+.explore > p { margin: 16px 0 0 }
 .explore svg { position: absolute; top: 22px; right: 18px; color: var(--aqua) }
-.explore a:hover { border-color: var(--water) }
+.explore div a:hover { border-color: var(--water) }
 
 /* Search and image viewer */
 body:has(dialog[open]) { overflow: hidden }
