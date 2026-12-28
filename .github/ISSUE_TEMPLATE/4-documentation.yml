@@ -1,0 +1,31 @@
+name: Report a documentation problem
+description: A page is wrong, unclear, out of date, or misses something.
+labels: [documentation]
+body:
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which page?
+      options:
+        - Home
+        - Overview
+        - Guide
+        - Side intake
+        - Save and rendering
+        - Tests and compatibility
+        - Model and literature
+        - Support
+        - I could not find the page I need
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Quote the sentence, or give the heading. This issue will be public.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What would be clearer?

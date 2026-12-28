@@ -1,0 +1,48 @@
+name: Suggest an improvement
+description: Something RillFX does not do yet, or could do better.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Leave out anything private about your project.
+
+        Every suggestion is read, but not all can be made. RillFX is for metre-scale water: see [what it leaves out](https://reddwarf03.github.io/RillFX-docs/Research.html#limits).
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: The scene or the gameplay, rather than the solution.
+      placeholder: In my mill level, the player …
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: A setting, a Blueprint node, an example, another engine version. A sketch or a reference video is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you manage today?
+  - type: dropdown
+    id: weight
+    attributes:
+      label: How much does it matter to you?
+      options:
+        - It stops my project
+        - I have a workaround, but it costs me time
+        - It would be nice to have
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send
+      options:
+        - label: I looked for the same suggestion in the existing issues.
+          required: true
+        - label: This issue holds nothing private. I know that anyone can read it.
+          required: true

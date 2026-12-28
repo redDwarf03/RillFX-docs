@@ -1,0 +1,33 @@
+name: Ask a question
+description: You want to know how to do something with RillFX, or whether it can.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Leave out passwords, licence keys, invoices, personal details and full private projects.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Say what you want to build. The answer often depends on it.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you read or tried?
+      description: A page of the documentation, a setting, a Blueprint. Screenshots are welcome.
+  - type: input
+    id: versions
+    attributes:
+      label: RillFX and Unreal Engine versions
+      description: Leave this empty if you do not have RillFX yet.
+      placeholder: RillFX 1.0.0, Unreal Engine 5.8.1
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send
+      options:
+        - label: This issue holds nothing private. I know that anyone can read it.
+          required: true

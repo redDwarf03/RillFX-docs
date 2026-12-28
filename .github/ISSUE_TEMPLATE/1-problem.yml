@@ -1,0 +1,87 @@
+name: Report a problem
+description: RillFX does not install, crashes, or does not do what the documentation says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Leave out passwords, licence keys, invoices, personal details and full private projects.
+
+        For a setup problem, try **Window → RillFX → Inspect loaded water** first: the Message Log names what it finds.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Installing or enabling the plugin
+        - Setting up water in the editor
+        - How the water moves
+        - How the water looks
+        - Sound
+        - Multiplayer
+        - Save and restore
+        - Speed
+        - Packaging a game
+        - A crash
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: rillfx
+    attributes:
+      label: RillFX version
+      description: Shown in the Plugins window.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Unreal Engine version
+      description: The full number, from **Help → About Unreal Editor**.
+      placeholder: 5.8.1
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Windows version and graphics card
+      description: Needed for a crash, a visual problem or a speed problem.
+      placeholder: Windows 11, GeForce RTX 5060 Ti
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: From a new level if you can, or from the RillShowcase map.
+      placeholder: |
+        1. Open RillShowcase.
+        2. Press Play.
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The lines around the problem, from `YourProject/Saved/Logs`. Remove private paths and names.
+      render: text
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Screenshots or video
+      description: Drag the files here. For a visual problem, they often say more than words.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send
+      options:
+        - label: I looked for the same problem in the existing issues.
+          required: true
+        - label: This issue holds nothing private. I know that anyone can read it.
+          required: true
