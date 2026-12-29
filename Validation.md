@@ -87,6 +87,8 @@ Not tested: machines on a real network, packaged clients, more than two clients,
 | Water carried uphill | On a slope of 17° the water climbs as deep and as fast as it runs down, and all of it comes out at the top. A ball that floats and one that rolls on the bed are carried up. |
 | Side intake | The branch receives exactly what the stream gives: 12 L after five seconds of opening, closing and reopening. |
 | Save and restore | A damaged, cut or mismatched save is refused, and the water stays as it was. |
+| Far water asleep | In a level of 40 actors, with 37 asleep, the water costs what the three near the view cost. It wakes with no jump, and its volume stays within 0.05 %. |
+| Far water asleep, multiplayer | The water sleeps and wakes on both clients as on the server, a client that joins meanwhile included. |
 | Sound | Each body sounds from the place of its water, and falls silent once the water stops. |
 | Editor menu | The presets are placed, and can be undone. |
 | Bake | Baked meshes match the water at that moment, and a bake can be undone. |
@@ -107,6 +109,7 @@ The plugin holds its own tests. Close the editor and run one from PowerShell, wi
 | --- | --- |
 | `RillFX.Examples.Showcase` | The showcase map |
 | `RillFX.Examples.Multiplayer` | A server and two clients |
+| `RillFX.Examples.NetworkSleep` | Water asleep far from the players of a server and two clients |
 | `RillFX.Editor.WindowMenu` | The presets of the menu |
 | `RillFX.Editor.Bake` | Baking to static meshes |
 | `RillFX.Editor.Sound` | The sound, which needs an audio device |

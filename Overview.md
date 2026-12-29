@@ -27,6 +27,7 @@ It also covers:
 - steep chutes that whiten, and channels that carry their water uphill on purpose;
 - mist, sunlight on the bed and sound, made from what the water does;
 - saving and restoring a running circuit;
+- water far from every player that sleeps, and goes on when they come back;
 - baking background water into static meshes.
 
 RillFX is made for metre-scale water: garden streams, stone runnels, fountains and small weirs. It is not an ocean, lake or flood tool. [Model and literature](Research.md#limits) lists what it leaves out.
@@ -95,6 +96,7 @@ From there, the [Guide](Guide.md) shows how to connect bodies, build a cascade f
 | Feed a second channel from a stream | [Side intake](SideIntake.md) |
 | Save the water with the game | [Save and rendering](SaveAndRendering.md) |
 | Share the water between players | [Play in multiplayer](Guide.md#play-in-multiplayer) |
+| Stop computing the water far from the players | [Let far water sleep](Guide.md#let-far-water-sleep) |
 | Lower the cost | [Cost](Guide.md#cost) |
 | See what was tested and measured | [Tests and compatibility](Validation.md) |
 

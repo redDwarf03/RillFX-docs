@@ -106,7 +106,7 @@ Place the points of the **Bed** spline on the floor, in the direction of flow. T
 
 To size a sill, call **Design Sill** with the opening's width, the water depth and the flow you want. It returns false when the flow is impossible.
 
-**Scan Bed** reads the height of static scenery under the channel. Clear or repeat the scan after you move that scenery. A bridge above the channel can hide the floor: lower **Trace Height Cm** in that case.
+**Scan Bed** reads the height of static scenery under the channel. Clear or repeat the scan after you move that scenery. A bridge above the channel can hide the floor: lower **Trace Height Cm** in that case. Banks that stand higher than that over the spline are still found, but not a sheer cliff: raise it over the cliff. The water runs on under a scanned bank by up to one cell, and the ground you see hides its end, so keep that ground where its collision is.
 
 To create a channel during play, call **Spawn RillFX Channel** with its bed points.
 
@@ -378,6 +378,45 @@ The flow, the volumes and the events are the same at every level. To choose the 
 RillFX.Quality=3
 ```
 
+## Let far water sleep
+
+By default, RillFX computes all the water of a level in every frame, wherever the player is. In a large level, let the water far from the player sleep. It then costs next to nothing, keeps its last state, stays visible, and goes on from there when the player comes back.
+
+Set one distance for the whole project, in cm, in `Config/DefaultEngine.ini`:
+
+```ini
+[SystemSettings]
+RillFX.SleepDistance=4000
+```
+
+Or set **Sleep Distance Cm** on an actor. It replaces the project's distance for that actor. 0, the default, follows the project.
+
+| Distance to the nearest view | What the water does |
+| --- | --- |
+| Less than half | Computed and drawn in every frame |
+| From half | Drawn 20 times a second |
+| From three quarters | Computed and drawn 15 times a second |
+| Beyond the distance | Sleeps, once it has held steady for 6 seconds, all along its channels and its jets |
+
+Each slower rate begins a tenth farther than it ends, so water at the edge does not switch back and forth.
+
+- Bodies and spouts linked together sleep and wake as one, by the one nearest to a view.
+- To keep a circuit awake, turn on **Stay Awake** on one of its actors.
+- A call wakes the circuit it changes: a gate, an outlet, a flow rate, **Add Water**, **Impact Water**, **Restore Water**. So does moving one of its actors, or a marker its jet follows. To wake it yourself, for a cutscene for example, call **Wake** with a number of seconds.
+- **Asleep**, under **Statistics**, tells whether the water sleeps.
+- In multiplayer, the server takes the views of all the players, and the clients' water sleeps and wakes with the server's.
+
+**Limits**
+
+- Time does not pass for sleeping water. A basin that sleeps half full is still half full an hour later. Water the game counts on must stay awake.
+- Water that keeps changing never sleeps: a basin that fills or drains, a gate a Blueprint keeps moving, water added in every frame. It runs 15 times a second.
+- A property set directly, such as **Inflow Litres Per Second**, takes effect once the water wakes. Call **Wake** after it.
+- **Divert Water** takes nothing between two channels that both sleep.
+- An object that floats on sleeping water, or falls into it, does not wake it and makes no wave. **On Water Impact** is still called. A stone that moves in it counts once the water wakes.
+- For water that a scene capture films, turn on **Stay Awake**. Only the players' views are sure to count.
+- With no **RillFX Water Sync**, each machine sleeps by its own player.
+- In multiplayer, the server knows a remote player's view from the camera updates a **Character** sends, and from the place of their pawn. If your players look far from their pawn without a **Character**, keep that water awake.
+
 ## Bake water into static meshes
 
 Background water that never changes needs no simulation. A bake saves it as a static mesh whose material still moves.
@@ -419,10 +458,11 @@ The water of a frame is drawn once every water actor has ticked. A Blueprint rea
 To lower the cost, in this order:
 
 1. Bake the water that never changes.
-2. Lower **Length Cells** and **Width Cells** on distant channels.
-3. Set **Jet Detail** to **Automatic** on falls, and **Full Detail Range Cm** to fit their size.
-4. Set **Surface Updates Per Second** on calm water.
-5. Hide water that nobody sees. It keeps flowing, but is no longer drawn.
+2. In a large level, [let far water sleep](#let-far-water-sleep).
+3. Lower **Length Cells** and **Width Cells** on distant channels.
+4. Set **Jet Detail** to **Automatic** on falls, and **Full Detail Range Cm** to fit their size.
+5. Set **Surface Updates Per Second** on calm water.
+6. Hide water that nobody sees. It keeps flowing, but is no longer drawn.
 
 Large sheets in front of the camera cost the most on the graphics card. [Tests and compatibility](Validation.md#performance-on-the-reference-machine) gives measured times and shows how to measure your own scene.
 
