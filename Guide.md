@@ -106,7 +106,7 @@ Place the points of the **Bed** spline on the floor, in the direction of flow. T
 
 To size a sill, call **Design Sill** with the opening's width, the water depth and the flow you want. It returns false when the flow is impossible.
 
-**Scan Bed** reads the height of static scenery under the channel. Clear or repeat the scan after you move that scenery. A bridge above the channel can hide the floor: lower **Trace Height Cm** in that case. Banks that stand higher than that over the spline are still found, but not a sheer cliff: raise it over the cliff. The water runs on under a scanned bank by up to one cell, and the ground you see hides its end, so keep that ground where its collision is.
+**Scan Bed** reads the height of static scenery under the channel. Clear or repeat the scan after you move that scenery. A bridge above the channel can hide the floor: lower **Trace Height Cm** in that case. Banks that stand higher than that over the spline are still found, but not a sheer cliff: raise it over the cliff. The water runs on under a scanned bank by up to one cell, and the ground you see hides its end, so keep that ground where its collision is. On a scanned bed, the ground makes the banks: **Sections** only say how far the water may go. Draw them a little past the water's edge, or leave them empty.
 
 To create a channel during play, call **Spawn RillFX Channel** with its bed points.
 
@@ -396,7 +396,7 @@ Or set **Sleep Distance Cm** on an actor. It replaces the project's distance for
 | Less than half | Computed and drawn in every frame |
 | From half | Drawn 20 times a second |
 | From three quarters | Computed and drawn 15 times a second |
-| Beyond the distance | Sleeps, once it has held steady for 6 seconds, all along its channels and its jets |
+| Beyond the distance | Sleeps, once it has held steady for 6 seconds, or 18 and more where it has strong waves, all along its channels and its jets |
 
 Each slower rate begins a tenth farther than it ends, so water at the edge does not switch back and forth.
 
@@ -415,7 +415,8 @@ Each slower rate begins a tenth farther than it ends, so water at the edge does 
 - An object that floats on sleeping water, or falls into it, does not wake it and makes no wave. **On Water Impact** is still called. A stone that moves in it counts once the water wakes.
 - For water that a scene capture films, turn on **Stay Awake**. Only the players' views are sure to count.
 - With no **RillFX Water Sync**, each machine sleeps by its own player.
-- In multiplayer, the server knows a remote player's view from the camera updates a **Character** sends, and from the place of their pawn. If your players look far from their pawn without a **Character**, keep that water awake.
+- In multiplayer, the server knows a remote player's view from the camera updates a **Character** sends, and from the place of their pawn. It can learn them a second late or more, so leave room in the distance for a player who moves fast. If your players look far from their pawn without a **Character**, keep that water awake.
+- When a level starts, far water stays awake until it has settled. To start from settled water, capture it once and [restore it](SaveAndRendering.md#save-and-restore-a-circuit) just after **BeginPlay**.
 
 ## Bake water into static meshes
 
