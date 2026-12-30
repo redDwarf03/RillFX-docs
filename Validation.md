@@ -112,6 +112,7 @@ The plugin holds its own tests. Close the editor and run one from PowerShell, wi
 | `RillFX.Examples.NetworkSleep` | Water asleep far from the players of a server and two clients |
 | `RillFX.Editor.WindowMenu` | The presets of the menu |
 | `RillFX.Editor.Bake` | Baking to static meshes |
+| `RillFX.Editor.StartWater` | A level that starts from settled water |
 | `RillFX.Editor.Sound` | The sound, which needs an audio device |
 
 The log names each test and its result.

@@ -416,7 +416,25 @@ Each slower rate begins a tenth farther than it ends, so water at the edge does 
 - For water that a scene capture films, turn on **Stay Awake**. Only the players' views are sure to count.
 - With no **RillFX Water Sync**, each machine sleeps by its own player.
 - In multiplayer, the server knows a remote player's view from the camera updates a **Character** sends, and from the place of their pawn. It can learn them a second late or more, so leave room in the distance for a player who moves fast. If your players look far from their pawn without a **Character**, keep that water awake.
-- When a level starts, far water stays awake until it has settled. To start from settled water, capture it once and [restore it](SaveAndRendering.md#save-and-restore-a-circuit) just after **BeginPlay**.
+- When a level starts, far water stays awake until it has settled. [Start from settled water](#start-from-settled-water) to avoid it.
+
+## Start from settled water
+
+A level starts with every bed at its **Initial Depth Cm**, and the water can take minutes to settle. Keep the settled water with the level: each start then goes on from there, also in a packaged game, and far water sleeps at once.
+
+1. Start **Play** and wait until the water has settled.
+2. To keep some circuits only, select an actor of each. With no water selected, all of it is kept.
+3. Choose **Window → RillFX → Keep this water as the start**. The Message Log tells whether each circuit had settled. If not, keep it again later.
+4. Stop, then save the level.
+
+If you later move a kept actor, or change its bed, its links or a setting its water depends on, its circuit starts from its settings again. A warning in the Output Log names the actor and what changed. You can change the look, the mist and the sleep distance freely.
+
+- **Forget the water kept as the start**, in the same menu, goes back to the settings.
+- Editor scripts can call `unreal.RillFXStartTools.keep_water_as_start([])` during Play, and `forget_water_kept_as_start([])`. Pass an actor of each circuit, or an empty list for all the water.
+- The command refuses water changed by a call since Play began, such as a gate, and actors spawned in Play.
+- If your game restores or resets a circuit on **BeginPlay**, its own water is used.
+- A copied actor has no kept water. Keep it again.
+- In multiplayer, the server's water is used.
 
 ## Bake water into static meshes
 
